@@ -3,7 +3,12 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
-SETOSA = {"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+SETOSA = {
+    "sepal_length": 5.1,
+    "sepal_width": 3.5,
+    "petal_length": 1.4,
+    "petal_width": 0.2,
+}
 
 
 def test_health():
