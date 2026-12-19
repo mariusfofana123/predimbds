@@ -14,7 +14,9 @@ app = FastAPI(title="PrediMBDS", version=APP_VERSION)
 model = joblib.load(MODEL_PATH)
 
 # Métriques Prometheus (chapitre 6)
-PREDICTIONS = Counter("predimbds_predictions_total", "Nombre de prédictions", ["classe"])
+PREDICTIONS = Counter(
+    "predimbds_predictions_total", "Nombre de prédictions", ["classe"]
+)
 LATENCE = Histogram("predimbds_prediction_seconds", "Durée de calcul d'une prédiction")
 app.mount("/metrics", make_asgi_app())
 
